@@ -1,2 +1,0 @@
-desktop actual automated keyboard capture: 32 matches: 31 median abs ms: 37.000000000000455 subdivision bias: {'value': -37.68966071401463, 'ci': [-40.02364873020326, -35.27613225435949], 'stable': True}
-PASS desktop keyboard, settings, drill/transfer load, IndexedDB reload, export, unsupported-input guard, service worker offline reload, mobile touch/partial, deletion and width; no page errors or external requests

@@ -10,5 +10,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/analysis.test.mjs
-      - run: node research/benchmark.mjs
+      - run: node --test tests/analysis.test.mjs tests/musician.test.mjs tests/studio-dsp.test.mjs
