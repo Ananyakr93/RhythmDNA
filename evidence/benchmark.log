@@ -1,0 +1,113 @@
+{
+  "groups": [
+    {
+      "noise": 0,
+      "cases": 8,
+      "spectral": {
+        "tp": 82,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "medianCaseMaeMs": 2.8854166666667425
+      },
+      "amplitude": {
+        "tp": 82,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "medianCaseMaeMs": 0
+      },
+      "computeMsTotal": 1164.6186319999997,
+      "algorithmTimestampDelayP95Ms": 10.666666666666666
+    },
+    {
+      "noise": 0.008,
+      "cases": 8,
+      "spectral": {
+        "tp": 84,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "medianCaseMaeMs": 3.140625000000057
+      },
+      "amplitude": {
+        "tp": 84,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "medianCaseMaeMs": 0
+      },
+      "computeMsTotal": 1033.0294769999998,
+      "algorithmTimestampDelayP95Ms": 10.666666666666666
+    },
+    {
+      "noise": 0.04,
+      "cases": 8,
+      "spectral": {
+        "tp": 83,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "medianCaseMaeMs": 4.1979166666667425
+      },
+      "amplitude": {
+        "tp": 83,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "medianCaseMaeMs": 0
+      },
+      "computeMsTotal": 1211.147672,
+      "algorithmTimestampDelayP95Ms": 10.666666666666666
+    },
+    {
+      "noise": 0.1,
+      "cases": 8,
+      "spectral": {
+        "tp": 6,
+        "fp": 11,
+        "fn": 73,
+        "precision": 0.35294117647058826,
+        "recall": 0.0759493670886076,
+        "f1": 0.125,
+        "medianCaseMaeMs": 12.979166666666515
+      },
+      "amplitude": {
+        "tp": 45,
+        "fp": 0,
+        "fn": 34,
+        "precision": 1,
+        "recall": 0.569620253164557,
+        "f1": 0.7258064516129034,
+        "medianCaseMaeMs": 0
+      },
+      "computeMsTotal": 1565.5921509999998,
+      "algorithmTimestampDelayP95Ms": 10.666666666666666
+    }
+  ],
+  "fingerprint": {
+    "cases": 40,
+    "medianDriftErrorMsPerS": 0.024221130528348067,
+    "medianBiasErrorMs": 0.5363553450453455,
+    "medianRecoveryErrorMs": 0.5432796764257191
+  },
+  "alignment": {
+    "cases": 100,
+    "lowerCostCases": 97,
+    "greaterCostCases": 0,
+    "dpFalseMatches": 431,
+    "greedyFalseMatches": 466
+  }
+}
