@@ -19,3 +19,5 @@ node_modules/
 /tests/browser.py
 /tests/windows_*.py
 /tests/studio-dsp-benchmark.mjs
+
+/_site/

@@ -1,46 +1,74 @@
-# RhythmDNA
+<div align="center">
+  <img src="web/icon.svg" width="80" alt="RhythmDNA logo" />
+  <h1>RhythmDNA</h1>
+  <p><strong>Understand your timing. Practise with purpose.</strong></p>
+  <p>Local-first rhythm analysis and a personalized practice studio for musicians.</p>
+  <p><a href="https://ananyakr93.github.io/RhythmDNA/"><strong>Open live demo →</strong></a> · <a href="#run-locally">Run locally</a> · <a href="#how-it-works">Architecture</a></p>
+  <p><a href="https://github.com/Ananyakr93/RhythmDNA/actions/workflows/ci.yml"><img alt="Verification and deployment" src="https://github.com/Ananyakr93/RhythmDNA/actions/workflows/ci.yml/badge.svg" /></a></p>
+</div>
 
-A local-first practice and timing analysis studio for musicians. RhythmDNA helps users identify tempo drift, rushed or delayed notes, inconsistent subdivisions, and problems returning after rests rather than just giving a single score.
+## Overview
 
-## Run the app
+A metronome can provide a pulse, but it does not explain why a player speeds up during a difficult passage or loses the beat after a rest. RhythmDNA uses timing-event analysis and local audio processing to turn those deviations into targeted practice feedback. It supports singers, drummers, guitarists, pianists and general rhythm practice.
 
-**Requirements:** Python 3 and a modern Chrome or Edge browser. No pip packages, Node installation, Docker, cloud account or paid API is needed to run the app.
-
-1. Download or clone this repository.
-2. Windows: double-click `START_RHYTHMDNA.bat`.
-3. Linux or macOS: run `python3 scripts/serve.py` from the project folder.
-4. Open `http://127.0.0.1:8766/` if it does not open automatically. Keep the terminal open.
+**Try it:** [ananyakr93.github.io/RhythmDNA](https://ananyakr93.github.io/RhythmDNA/) — no install or sign-in required. Use the visual tap mode to complete an exercise instantly, or opt into supported microphone and MIDI inputs.
 
 ## Features
 
-- **Timing lab:** Visual pulse, subdivisions, swing, silent bars, keyboard/touch capture, timing fingerprint and recommended drills.
-- **My Coach:** Instrument and goal profiles, minute-long assessment, personalized daily plan, instrument-specific and custom exercises.
-- **Practice Studio:** Import or optionally record your own audio locally, inspect onsets and tempo changes, annotate and loop sections, compare attempts and independently recorded aligned tracks.
-- **Groove-aware feedback:** Compare against an explicitly chosen timing feel or reference rather than assuming every deviation is a mistake.
-- **Rehearsal:** Custom setlists, count-in, live tempo monitoring and mock-performance mode with post-session feedback.
-- **Privacy and accessibility:** Local history, export/delete controls, setup guidance, light/dark themes and responsive layout; no remote audio processing.
+| Workspace | What it does |
+|---|---|
+| Timing lab | Visual pulse, subdivisions, swing, silent bars, input timing, robust rhythm fingerprint and suggested drills |
+| My Coach | Instrument and goal profiles, minute-long assessment, personalized daily plan and custom exercises |
+| Practice Studio | Local audio import/recording, tempo curve, section annotations and loops, before/after and aligned ensemble comparisons |
+| Rehearsal | Custom setlists, count-in, visual live-tempo warnings and mock-performance mode |
+| Setup | Privacy, export/delete controls, theme, visual accessibility and calibration guidance |
 
 ## How it works
 
-| Component | Role |
+```mermaid
+flowchart LR
+    A[Tap / MIDI / Authorized audio] --> B[Capture timestamps and detect onsets]
+    B --> C[Align events to chosen reference]
+    C --> D[Estimate offset, drift and variation]
+    D --> E[Explain timing patterns]
+    E --> F[Recommend practice and compare attempts]
+    F --> G[(Local browser storage)]
+```
+
+- **Algorithms:** Bounded one-to-one dynamic-programming alignment, robust estimation, onset detection, confidence-aware tempo estimates and sustained-drift warnings.
+- **Architecture:** JavaScript ES modules, Web Audio API, IndexedDB, service worker and a standard-library Python local server. The deployed version is built into a static site; no backend or model download is necessary.
+- **Groove and calibration:** Deliberate feel requires a user-chosen target/reference. Uncalibrated microphone timing is not assigned a precision score.
+
+## Run locally
+
+Requirements: Python 3 and a modern Chrome or Edge browser. No pip packages, Docker or paid APIs are required.
+
+```bash
+git clone https://github.com/Ananyakr93/RhythmDNA.git
+cd RhythmDNA
+```
+
+- **Windows:** double-click `START_RHYTHMDNA.bat`.
+- **Linux or macOS:** run `python3 scripts/serve.py`.
+- Open `http://127.0.0.1:8766/` if the browser does not launch automatically. Keep the terminal open.
+
+## Repository structure
+
+| Path | Purpose |
 |---|---|
-| `web/` | Browser interface, exercise definitions, timing algorithms, Web Audio analysis and IndexedDB storage |
-| `scripts/` | Standard-library localhost server and deterministic HTML shell builder |
-| `tests/` | Automated timing, coaching and recording-analysis tests |
-| `.github/workflows/` | Continuous integration |
+| `web/` | Interface, timing algorithms, coaching and local audio processing |
+| `scripts/` | Local server, single-response shell and static build |
+| `tests/` | Automated algorithm and regression tests |
+| `.github/workflows/` | Verification and Pages deployment |
 
-The timing engine uses bounded one-to-one dynamic-programming alignment and robust estimation to distinguish timing offset, drift, subdivision errors and recovery after silence. The audio engine uses transient detection, confidence-aware tempo estimation and local section-level comparison. Live tempo warnings require sustained evidence. Separate-track comparisons require aligned recordings and an explicit reference.
+## Verification
 
-## Developer verification
-
-Run the following with Node.js 22 or newer (only needed for tests):
-
-```sh
+```bash
 node --test tests/analysis.test.mjs tests/musician.test.mjs tests/studio-dsp.test.mjs
 ```
 
-The 37 algorithm tests cover alignment, timing models, exercise planning, onset detection, tempo estimation, comparison and live warnings. The app was also tested end-to-end in Chrome on Windows using automated timing events and controlled numeric fixtures. These results do not establish real-musician efficacy or physical microphone/MIDI accuracy.
+Node.js 22+ is needed only to run tests. All 37 algorithm tests passed, including timing alignment, analysis, practice planning, onset detection and live warnings. Native Windows Chrome end-to-end tests verified the main exercise and recording-analysis flows using automated timing and controlled numerical signals. In 100 seeded tempo simulations, 99 estimates were within 1 BPM of the reference. These are controlled validation results, not evidence of improved musical ability.
 
-## Privacy and limitations
+## Privacy and current limits
 
-The default cue is silent. Optional audible cues and recordings use only audio supplied by the user. Microphone access and recording are opt-in, and uncalibrated microphone timing is not given a precision score. Audio onsets can be unreliable for weak or sustained sounds and polyphonic mixtures; no pitch transcription, source separation or automatic recognition of artistic intent is claimed. Physical microphone calibration, MIDI and phone haptics remain to be validated. User recordings and practice history stay on the local device.
+Audio analysis happens in the browser. Recordings and practice history are stored locally on the device, not sent to a server. History on the public demo is separate from localhost history. The default cue is silent; optional sound uses only user-supplied material. Microphone recording, MIDI and haptics depend on device/browser support and explicit permission. Weak, sustained or polyphonic audio may produce unreliable onset estimates; RhythmDNA is not a pitch transcriber, source separator or automatic judge of expressive intention. Real musician efficacy, physical microphone calibration, MIDI and phone haptics remain unverified.
